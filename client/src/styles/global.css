@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========== Design tokens ========== */
+@layer base {
+  :root {
+    --color-surface: 248 250 252;
+    --color-surface-elevated: 255 255 255;
+    --color-ink: 15 23 42;
+    --color-ink-muted: 100 116 139;
+    --color-accent: 13 148 136;
+    --color-accent-soft: 204 251 241;
+    --font-sans: "DM Sans", "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-display: "Outfit", "DM Sans", system-ui, sans-serif;
+    line-height: 1.6;
+    color: rgb(var(--color-ink));
+    background-color: rgb(var(--color-surface));
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  body {
+    @apply m-0 antialiased;
+    background-color: rgb(var(--color-surface));
+    font-family: var(--font-sans);
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+
+  img,
+  svg {
+    @apply max-w-full block;
+  }
+}
+
+/* ========== Keyframes ========== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(2%, -2%) scale(1.02); }
+  66% { transform: translate(-1%, 1%) scale(0.98); }
+}
+
+@keyframes gradientShift {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* ========== Animation classes ========== */
+.animate-fade-in {
+  animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in-down {
+  animation: fadeInDown 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-float {
+  animation: float 12s ease-in-out infinite;
+}
+
+.animate-gradient-shift {
+  animation: gradientShift 8s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2s ease-in-out infinite;
+}
+
+/* Stagger children */
+.stagger-children .stagger-child {
+  opacity: 0;
+  animation: fadeInUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.stagger-children .stagger-child:nth-child(1) { animation-delay: 0.06s; }
+.stagger-children .stagger-child:nth-child(2) { animation-delay: 0.12s; }
+.stagger-children .stagger-child:nth-child(3) { animation-delay: 0.18s; }
+.stagger-children .stagger-child:nth-child(4) { animation-delay: 0.24s; }
+.stagger-children .stagger-child:nth-child(5) { animation-delay: 0.3s; }
+.stagger-children .stagger-child:nth-child(6) { animation-delay: 0.36s; }
+.stagger-children .stagger-child:nth-child(7) { animation-delay: 0.42s; }
+.stagger-children .stagger-child:nth-child(8) { animation-delay: 0.48s; }
+.stagger-children .stagger-child:nth-child(9) { animation-delay: 0.54s; }
+.stagger-children .stagger-child:nth-child(10) { animation-delay: 0.6s; }
+
+/* Subtle focus ring for accessibility */
+.focus-ring {
+  @apply outline-none focus:ring-2 focus:ring-teal-500/50 focus:ring-offset-2 focus:ring-offset-white;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
